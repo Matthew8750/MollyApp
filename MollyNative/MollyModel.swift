@@ -53,6 +53,13 @@ final class MollyModel: ObservableObject {
         await perform { self.family = try await self.store.markFed(session: session, dog: dog) }
     }
 
+    func undoTodayFeed() async {
+        guard let session, let dog = activeDog else { return }
+        await perform {
+            self.family = try await self.store.undoTodayFeed(session: session, dog: dog)
+        }
+    }
+
     func refreshForNewDay() {
         objectWillChange.send()
     }

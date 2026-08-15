@@ -18,6 +18,17 @@ struct HomeView: View {
                             }
                         }.buttonStyle(MollyPrimaryButton()).disabled(model.isWorking || model.todayFeed != nil)
                         history(dog)
+                        if model.todayFeed != nil {
+                            Button(role: .destructive) {
+                                Task { await model.undoTodayFeed() }
+                            } label: {
+                                Label("Undo today’s feeding", systemImage: "arrow.uturn.backward")
+                                    .font(.subheadline.weight(.bold))
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .disabled(model.isWorking)
+                            .padding(.top, 4)
+                        }
                     }
                 }.padding(18)
             }

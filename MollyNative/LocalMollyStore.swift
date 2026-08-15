@@ -51,6 +51,16 @@ actor LocalMollyStore {
         return family
     }
 
+    func undoTodayFeed(session: MollySession, dog: MollyDog) throws -> MollyFamily {
+        guard var family = database.families[session.familyCode] else { throw MollyError.familyNotFound }
+        family.feeds.removeAll {
+            $0.dogID == dog.id && Calendar.current.isDateInToday($0.fedAt)
+        }
+        database.families[family.code] = family
+        try save()
+        return family
+    }
+
     func addDog(session: MollySession, name: String, emoji: String) throws -> MollyFamily {
         guard var family = database.families[session.familyCode], family.hostMemberID == session.memberID else { throw MollyError.hostOnly }
         family.dogs.append(MollyDog(id: UUID(), name: name, emoji: emoji, slug: name.mollySlug, createdAt: .now))
